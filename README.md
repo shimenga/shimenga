@@ -43,12 +43,12 @@ motto   : Stay curious. Keep building.
 ## GitHub Stats
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=shimenga&show_icons=true&theme=transparent&hide_border=true&title_color=2f81f7&icon_color=2f81f7&text_color=c9d1d9&rank_icon=github" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=shimenga&layout=compact&theme=transparent&hide_border=true&title_color=2f81f7&text_color=c9d1d9" />
+  <img height="165" src="stats/stats.svg" />
+  <img height="165" src="stats/languages.svg" />
 </div>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=shimenga&theme=transparent&hide_border=true&ring=2f81f7&fire=2f81f7&currStreakLabel=2f81f7" />
+  <img src="stats/streak.svg" />
 </div>
 
 <br/>
