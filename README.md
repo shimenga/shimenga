@@ -43,12 +43,11 @@ motto   : Stay curious. Keep building.
 ## GitHub Stats
 
 <div align="center">
-  <img height="165" src="stats/stats.svg" />
-  <img height="165" src="stats/languages.svg" />
+  <img src="stats/github-metrics.svg" alt="GitHub stats" />
 </div>
 
 <div align="center">
-  <img src="stats/streak.svg" />
+  <img src="stats/github-languages.svg" alt="Top languages" />
 </div>
 
 <br/>

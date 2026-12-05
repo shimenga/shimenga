@@ -8,26 +8,46 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
 jobs:
-  build:
+  stats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Stats card
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          user: shimenga
+          filename: stats/github-metrics.svg
+          template: classic
+          base: header, activity, community, repositories
+          config_timezone: Asia/Shanghai
+          config_display: large
+          config_padding: 5%, 12%
+          config_order: base.header, base.activity+community, base.repositories
+          config_gemoji: no
+          output_action: commit
 
-      - name: Fetch stats SVGs
-        run: |
-          mkdir -p stats
-          curl -fsSL --retry 3 -o "stats/stats.svg" \
-            "https://github-readme-stats.vercel.app/api?username=shimenga&show_icons=true&theme=transparent&hide_border=true&title_color=2f81f7&icon_color=2f81f7&text_color=c9d1d9&rank_icon=github"
-          curl -fsSL --retry 3 -o "stats/languages.svg" \
-            "https://github-readme-stats.vercel.app/api/top-langs/?username=shimenga&layout=compact&theme=transparent&hide_border=true&title_color=2f81f7&text_color=c9d1d9"
-          curl -fsSL --retry 3 -o "stats/streak.svg" \
-            "https://streak-stats.demolab.com?user=shimenga&theme=transparent&hide_border=true&ring=2f81f7&fire=2f81f7&currStreakLabel=2f81f7"
-
-      - name: Commit if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats
-          git diff --cached --quiet || git commit -m "chore: update stats images [skip ci]"
-          git push
+      - name: Languages card
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          user: shimenga
+          filename: stats/github-languages.svg
+          template: classic
+          config_timezone: Asia/Shanghai
+          config_display: large
+          config_padding: 5%, 12%
+          config_gemoji: no
+          plugin_languages: yes
+          plugin_languages_ignored: html, css, scss, makefile
+          plugin_languages_categories: programming
+          plugin_languages_limit: 8
+          plugin_languages_sections: most-used
+          plugin_languages_details: percentage
+          plugin_languages_other: yes
+          plugin_languages_analysis_timeout: 15
+          output_action: commit
